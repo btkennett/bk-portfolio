@@ -82,9 +82,9 @@ export const systems = [
   {
     id: "st-docs",
     name: "Document Center",
-    label: "Star Tribune",
+    label: "Enterprise",
     description:
-      "Document processing and AI-powered analysis for the Star Tribune newsroom.",
+      "Document processing and AI-powered analysis for enterprise newsroom operations.",
     features: [
       "Document parsing & indexing",
       "AI submission analysis",

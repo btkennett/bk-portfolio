@@ -16,7 +16,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-text-secondary text-sm md:text-base tracking-[0.3em] uppercase mb-6 font-[family-name:var(--font-mono)]"
         >
-          VP, Digital Advertising &middot; Star Tribune
+          VP, Digital Advertising &middot; AI-First Builder
         </motion.p>
 
         {/* Name */}

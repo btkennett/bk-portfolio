@@ -5,7 +5,7 @@ import SectionWrapper from "./ui/SectionWrapper";
 
 const paragraphs = [
   {
-    text: "I run digital advertising at Minnesota\u2019s largest media company. For years, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
+    text: "I run digital advertising at a major media company. For years, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
     highlight: false,
   },
   {
