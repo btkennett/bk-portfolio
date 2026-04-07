@@ -131,7 +131,7 @@ export const spotlights = [
     icon: "dollar",
     title: "Enterprise Cost Governance",
     description:
-      "Real-time spend tracking across 15+ service providers. Budget alerts, coverage gap detection, spend reconciliation. Replaced $22,300/mo TapClicks with a $334/mo custom platform. The tool that saves $264K/year.",
+      "Real-time spend tracking across 15+ service providers. Budget alerts, coverage gap detection, spend reconciliation. Replaced a $22,300/mo legacy platform with a $334/mo custom build. The tool that saves $264K/year.",
   },
   {
     icon: "layers",

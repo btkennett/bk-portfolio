@@ -111,7 +111,7 @@ export default function CostRevolution() {
             transition={{ delay: 0.8 }}
             className="text-text-muted text-sm font-[family-name:var(--font-mono)]"
           >
-            Replaced TapClicks Orders + Workflow
+            Replaced legacy enterprise platform
           </motion.p>
         </div>
 
