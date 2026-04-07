@@ -98,7 +98,7 @@ export default function CostRevolution() {
                 AFTER
               </span>
               <span className="text-5xl md:text-7xl font-[family-name:var(--font-display)] font-bold text-accent text-glow">
-                $334
+                $500
               </span>
               <span className="text-text-muted text-sm mt-1">/month</span>
             </div>

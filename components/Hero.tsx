@@ -41,7 +41,7 @@ export default function Hero() {
           I replaced a{" "}
           <span className="text-accent font-semibold">$22,000/month</span>{" "}
           platform with one I built for{" "}
-          <span className="text-accent font-semibold">$334</span>.
+          <span className="text-accent font-semibold">$500</span>.
         </motion.p>
 
         <motion.p

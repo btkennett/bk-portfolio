@@ -16,7 +16,7 @@ const afterItems = [
   "Strategic recommendations tied to actual client needs",
   "Built by the person who lives the problem every day",
   "New capabilities shipped in hours, not quarters",
-  "An entire operating system for $334/month",
+  "An entire operating system for less than $500/month",
 ];
 
 export default function TheLeap() {

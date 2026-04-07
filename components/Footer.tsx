@@ -53,7 +53,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="mailto:brian@foundrynorth.com"
+            href="mailto:Btkennett@gmail.com"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border text-text font-[family-name:var(--font-display)] text-lg hover:border-accent/40 hover:text-accent transition-colors"
           >
             <svg

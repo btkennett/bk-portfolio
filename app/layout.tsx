@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Brian Kennett — AI-First Builder",
     description:
-      "I replaced a $22,000/month platform with one I built for $334. Then I made it smarter than anything on the market.",
+      "I replaced a $22,000/month platform with one I built for less than $500. Then I made it smarter than anything on the market.",
     type: "website",
   },
   twitter: {

@@ -131,7 +131,7 @@ export const spotlights = [
     icon: "dollar",
     title: "Enterprise Cost Governance",
     description:
-      "Real-time spend tracking across 15+ service providers. Budget alerts, coverage gap detection, spend reconciliation. Replaced a $22,300/mo legacy platform with a $334/mo custom build. The tool that saves $264K/year.",
+      "Real-time spend tracking across 15+ service providers. Budget alerts, coverage gap detection, spend reconciliation. Replaced a $22,300/mo legacy platform with a less than $500/mo custom build. The tool that saves $264K/year.",
   },
   {
     icon: "layers",
@@ -156,6 +156,12 @@ export const spotlights = [
     title: "Sales Forecasting Engine",
     description:
       "Signal-weighted pipeline scoring across 6 dimensions: deal stage, activity, Compass data, velocity, temporal patterns, and historical win rates. Commit/likely/upside/longshot tiers with automated weekly snapshots.",
+  },
+  {
+    icon: "bot",
+    title: "Domain-Aware AI Assistants",
+    description:
+      "Custom AI copilots embedded directly into the workflow. These aren\u2019t generic chatbots \u2014 they\u2019re trained on your data, your clients, your products. Ask questions in plain English and get answers grounded in real business context, competitive intelligence, and historical performance.",
   },
 ];
 
