@@ -60,7 +60,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 1.4 }}
           className="flex flex-wrap justify-center gap-3 mt-10"
         >
-          {["AI-First Builder", "Zero Engineering Background", "8+ Production Systems"].map(
+          {["$40M Revenue Builder", "92% Client Retention", "AI-First Builder", "8+ Production Systems"].map(
             (tag) => (
               <span
                 key={tag}

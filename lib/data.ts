@@ -125,7 +125,7 @@ export const spotlights = [
     icon: "brain",
     title: "Agentic AI Research",
     description:
-      "Multi-stage intelligence pipeline: business resolution, competitor discovery, SEO profiling, social analysis, and strategic recommendations. Not keyword reports \u2014 real competitive intelligence powered by GPT-4o, Gemini, and specialized APIs.",
+      "Multi-stage intelligence pipeline: business resolution, competitor discovery, SEO profiling, social analysis, and strategic recommendations. Not keyword reports \u2014 real competitive intelligence powered by Claude Opus, GPT-5, Gemini, and specialized APIs.",
   },
   {
     icon: "dollar",
@@ -160,10 +160,10 @@ export const spotlights = [
 ];
 
 export const stats = [
+  { value: 40, prefix: "$", suffix: "M", label: "Revenue Built" },
+  { value: 92, suffix: "%", label: "Client Retention" },
   { value: 8, suffix: "+", label: "Production Systems" },
   { value: 175, suffix: "+", label: "Database Tables" },
-  { value: 245, suffix: "+", label: "Service Files" },
-  { value: 15, suffix: "+", label: "Integrations" },
   { value: 99, suffix: "%", label: "Cost Reduction" },
   { value: 264, prefix: "$", suffix: "K+", label: "Annual Savings" },
 ];

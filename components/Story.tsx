@@ -5,7 +5,7 @@ import SectionWrapper from "./ui/SectionWrapper";
 
 const paragraphs = [
   {
-    text: "I run digital advertising at a major media company. For years, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
+    text: "I grew a local digital advertising business to $40 million in annual revenue with industry-leading margins and a 92% client retention rate. While running that operation, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
     highlight: false,
   },
   {
@@ -13,7 +13,7 @@ const paragraphs = [
     highlight: false,
   },
   {
-    text: "So I built it. All of it. An entire operating ecosystem \u2014 media planning, order management, competitive intelligence, sales forecasting, document processing, inventory management \u2014 powered by agentic AI that actually understands what our clients need.",
+    text: "So I built it. All of it \u2014 while still running the business. An entire operating ecosystem \u2014 media planning, order management, competitive intelligence, sales forecasting, document processing, inventory management \u2014 powered by agentic AI that actually understands what our clients need.",
     highlight: true,
   },
   {

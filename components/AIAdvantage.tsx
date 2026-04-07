@@ -12,7 +12,7 @@ const principles = [
   {
     label: "AI as collaborator.",
     detail:
-      "Claude, GPT-4o, and Gemini aren\u2019t writing code for me. They\u2019re thinking partners that amplify domain expertise into working systems.",
+      "Claude Opus, GPT-5, and Gemini aren\u2019t writing code for me. They\u2019re thinking partners that amplify domain expertise into working systems.",
   },
   {
     label: "Domain expert > dev team.",
