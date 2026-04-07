@@ -20,6 +20,10 @@ const paragraphs = [
     text: "Not automation. Intelligence. Systems that research prospects, analyze competitors, score deals, and generate strategic recommendations tied to real client needs. This isn\u2019t where the industry was headed \u2014 it\u2019s where it needed to be decades ago.",
     highlight: false,
   },
+  {
+    text: "Why? Because local journalism is dying \u2014 and nobody else is going to save it. Every dollar of efficiency I create funds another reporter, another investigation, another story that holds power accountable. If the business side can\u2019t sustain the mission, the mission disappears. So why not me.",
+    highlight: true,
+  },
 ];
 
 export default function Story() {
