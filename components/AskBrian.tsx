@@ -87,12 +87,9 @@ export default function AskBrian() {
         <div className="p-8 border-b border-border bg-gradient-to-br from-bg to-bg-elevated flex flex-col md:flex-row gap-8 items-center">
           <div className="w-48 h-48 rounded-2xl overflow-hidden border-2 border-accent/30 shadow-xl flex-shrink-0">
             <img 
-              src="/brian-photo.jpg" 
+              src="https://picsum.photos/id/64/400/400" 
               alt="Brian Kennett"
               className="w-full h-full object-cover"
-              onError={(e) => {
-                e.currentTarget.src = "https://picsum.photos/id/64/400/400";
-              }}
             />
           </div>
           
