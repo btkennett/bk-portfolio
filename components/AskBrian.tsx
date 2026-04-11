@@ -7,13 +7,13 @@ import { Search, Send, MessageCircle, Plus } from "lucide-react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage, isTextUIPart } from "ai";
 
-const suggestionCards: { emoji: string; text: string }[] = [
-  { emoji: "🫠", text: "What broke while I was pretending to sleep?" },
-  { emoji: "🔥", text: "How much money are we feeding the robots this month?" },
-  { emoji: "💀", text: "Which cron job is about to ruin my morning?" },
-  { emoji: "🥃", text: "Show me something that will make me pour another coffee" },
-  { emoji: "🚨", text: "Did someone push to prod without telling me again?" },
-  { emoji: "💊", text: "Give me the TLDR before I have to read a single log" },
+const suggestionCards: { text: string }[] = [
+  { text: "Why build your own software instead of buying it?" },
+  { text: "What does a media planning system actually do?" },
+  { text: "How does AI change what a revenue team can ship?" },
+  { text: "What's the hardest workflow in local media you've automated?" },
+  { text: "What would you build first if you ran a legacy newsroom?" },
+  { text: "Walk me through the last feature you shipped." },
 ];
 
 const sidebarHistory: { title: string; date: string }[] = [
@@ -43,11 +43,14 @@ export default function AskBrian() {
   const busy = status === "streaming" || status === "submitted";
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
   }, []);
 
   useEffect(() => {
-    scrollToBottom();
+    if (messages.length > 0) scrollToBottom();
   }, [messages, scrollToBottom]);
 
   const focusComposer = () => {
@@ -77,7 +80,7 @@ export default function AskBrian() {
             ASK BRIAN
           </p>
           <p className="text-sm leading-snug text-[#aeb8cc]">
-            Built at 3am. Runs on hyperFocus and spite.
+            A conversation with the operator who built the systems. Answers come from the work itself.
           </p>
         </div>
 
@@ -87,7 +90,7 @@ export default function AskBrian() {
           className="w-full flex items-center justify-center gap-2 rounded-full bg-[#7ec8f8] hover:bg-[#9dd6fb] text-[#0f1729] text-sm font-semibold py-2.5 px-4 transition-colors"
         >
           <Plus className="w-4 h-4" strokeWidth={2.5} aria-hidden />
-          Bother Brian
+          New conversation
         </button>
 
         <div className="flex-1 min-h-0">
@@ -128,41 +131,30 @@ export default function AskBrian() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#94a3b8]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#94a3b8]" />
                 </span>
-                3AM BUILDS · ZERO SLEEP · ALL THE ANSWERS
+                LIVE · CONVERSATIONAL · GROUNDED IN THE WORK
               </div>
               <h3 className="font-[family-name:var(--font-ask-serif)] text-4xl sm:text-5xl font-normal text-[#0f1419] mb-4 tracking-tight">
                 Ask Brian
               </h3>
               <p className="text-[15px] sm:text-base leading-relaxed text-[#3d4a63] max-w-xl mx-auto lg:mx-0">
-                I built this whole thing while everyone else was asleep. I know
-                every cron, every secret, every hack job holding it together. You
-                want answers?{" "}
+                A conversation with the operator who built the systems on this
+                page. Ask about the work, the tradeoffs, or the decisions{" "}
                 <span className="text-[#0f1419] font-semibold">
-                  I&apos;ve got receipts.
+                  a software vendor would never have made.
                 </span>
               </p>
             </div>
 
-            <div className="relative w-full max-w-[280px] sm:max-w-[300px] shrink-0">
-              <div className="relative aspect-[400/475] rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(15,20,41,0.18)] ring-1 ring-black/[0.08]">
+            <div className="relative w-full max-w-[260px] sm:max-w-[280px] shrink-0">
+              <div className="relative aspect-square rounded-[20px] overflow-hidden shadow-[0_20px_50px_rgba(15,20,41,0.12)] ring-1 ring-[#1a1f2e]/10 bg-[#efe9d8]">
                 <Image
-                  src="/brian-ask-portrait.png"
+                  src="/brian-avatar-sketch.png"
                   alt="Brian Kennett"
                   fill
-                  className="object-cover object-[center_18%]"
-                  sizes="300px"
+                  className="object-cover object-center"
+                  sizes="280px"
                   priority
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f1729]/25 via-transparent to-transparent"
-                  aria-hidden
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply font-[family-name:var(--font-mono)] text-[7px] leading-tight text-emerald-900 p-3 overflow-hidden select-none"
-                  aria-hidden
-                >
-                  {`const cron = "3am"; // TODO: sleep\nexport async function ship() {\n  return "receipts";\n}`}
-                </div>
               </div>
             </div>
           </div>
@@ -194,7 +186,7 @@ export default function AskBrian() {
                 ))
               ) : (
                 <p className="text-center text-sm text-[#7a8699] py-4">
-                  Pick a prompt below or type your own — same chaos, fewer meetings.
+                  Pick a question below or write your own.
                 </p>
               )}
             </AnimatePresence>
@@ -217,7 +209,7 @@ export default function AskBrian() {
                   />
                 </span>
                 <span className="text-[11px] font-[family-name:var(--font-mono)] text-[#7a8699]">
-                  THINKING AT 3AM…
+                  THINKING…
                 </span>
               </motion.div>
             )}
@@ -269,18 +261,10 @@ export default function AskBrian() {
                   disabled={busy}
                   className="text-left rounded-2xl bg-white/90 hover:bg-white px-4 py-3.5 text-sm text-[#2d3748] shadow-sm ring-1 ring-black/[0.05] hover:ring-[#7ec8f8]/40 transition-all disabled:opacity-50 disabled:pointer-events-none leading-snug"
                 >
-                  <span className="mr-2" aria-hidden>
-                    {card.emoji}
-                  </span>
                   {card.text}
                 </motion.button>
               ))}
             </div>
-
-            <p className="text-center text-[11px] font-[family-name:var(--font-mono)] text-[#8b95ab] mt-6">
-              Live demo — answers from the in-character model; swap in your own
-              data when you wire the real cockpit.
-            </p>
           </div>
         </div>
       </div>

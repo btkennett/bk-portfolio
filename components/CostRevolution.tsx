@@ -1,200 +1,117 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import SectionWrapper from "./ui/SectionWrapper";
-import AnimatedCounter from "./ui/AnimatedCounter";
 
-function ProgressRing({ inView }: { inView: boolean }) {
-  const radius = 58;
-  const circumference = 2 * Math.PI * radius;
-  const target = circumference * 0.01; // 99% filled = 1% remaining
-
-  return (
-    <svg width="160" height="160" viewBox="0 0 160 160" className="transform -rotate-90">
-      {/* Background ring */}
-      <circle
-        cx="80"
-        cy="80"
-        r={radius}
-        fill="none"
-        stroke="rgba(255,255,255,0.05)"
-        strokeWidth="8"
-      />
-      {/* Progress ring */}
-      <motion.circle
-        cx="80"
-        cy="80"
-        r={radius}
-        fill="none"
-        stroke="#FF9900"
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeDasharray={circumference}
-        initial={{ strokeDashoffset: circumference }}
-        animate={inView ? { strokeDashoffset: target } : {}}
-        transition={{ duration: 2.5, ease: "easeOut", delay: 0.3 }}
-        style={{ filter: "drop-shadow(0 0 8px rgba(255,153,0,0.5))" }}
-      />
-    </svg>
-  );
-}
+const caseLabel =
+  "font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-text-secondary";
+const serif = "font-[family-name:var(--font-display)]";
+const body = "font-[family-name:var(--font-body)]";
 
 export default function CostRevolution() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <SectionWrapper id="cost" className="py-32 md:py-40">
-      <div ref={ref} className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+    <SectionWrapper id="cost" className="py-24 md:py-32">
+      <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-16">
+        {/* Case number + label */}
+        <div className="flex items-baseline gap-4 mb-6">
+          <span className={`${caseLabel} text-accent`}>Case № I</span>
+          <span className={caseLabel}>The capability gap</span>
+        </div>
+
+        {/* Editorial headline */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4 mb-16"
+          className={`${serif} text-text leading-[1.02] tracking-[-0.02em] mb-8`}
+          style={{
+            fontSize: "clamp(2.5rem, 6vw, 5rem)",
+            fontWeight: 420,
+          }}
         >
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <span className="text-accent text-xs tracking-[0.3em] uppercase font-[family-name:var(--font-mono)]">
-            The Numbers
-          </span>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
-        </motion.div>
+          The old platform cost twenty-two thousand three hundred dollars a
+          month, and couldn&apos;t do any of the interesting things.
+        </motion.h2>
 
-        {/* Main cost comparison */}
-        <div className="text-center mb-20">
+        {/* Two-column editorial body */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-start">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="inline-flex flex-col md:flex-row items-center gap-6 md:gap-10 mb-8"
-          >
-            {/* Old cost */}
-            <div className="flex flex-col items-center">
-              <span className="text-text-muted text-sm font-[family-name:var(--font-mono)] mb-2">
-                BEFORE
-              </span>
-              <span className="text-4xl md:text-6xl font-[family-name:var(--font-display)] font-bold text-text-secondary line-through decoration-accent/50 decoration-2">
-                $22,300
-              </span>
-              <span className="text-text-muted text-sm mt-1">/month</span>
-            </div>
-
-            {/* Arrow */}
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="text-accent text-3xl md:text-4xl"
-            >
-              &rarr;
-            </motion.div>
-
-            {/* New cost */}
-            <div className="flex flex-col items-center">
-              <span className="text-accent text-sm font-[family-name:var(--font-mono)] mb-2">
-                AFTER
-              </span>
-              <span className="text-5xl md:text-7xl font-[family-name:var(--font-display)] font-bold text-accent text-glow">
-                $500
-              </span>
-              <span className="text-text-muted text-sm mt-1">/month</span>
-            </div>
-          </motion.div>
-
-          <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.8 }}
-            className="text-text-muted text-sm font-[family-name:var(--font-mono)]"
+            transition={{ delay: 0.2 }}
+            className={`${body} text-text-secondary space-y-5 max-w-2xl`}
+            style={{ fontSize: "1.1rem", lineHeight: 1.55 }}
           >
-            Replaced legacy enterprise platform
-          </motion.p>
-        </div>
+            <p>
+              What the vendor charged for was a reporting surface. What the
+              business actually needed was everything underneath it: agentic
+              prospect research, contract-aware pricing, real-time inventory
+              across digital, print, and email, compliance workflows, document
+              intelligence, forecast-grade sales data, and a CRM bridge that
+              understood the work. None of it came in the contract. None of it
+              was on the roadmap. None of it existed in the market then.{" "}
+              <span className="text-text italic">
+                None of it exists in the market now, either.
+              </span>
+            </p>
+            <p>
+              So it got built. On the same stack every modern company already
+              pays for — Postgres, React, TypeScript, a handful of AI providers
+              — in the hands of the person who lived inside the problem. The
+              cost difference is real, but it isn&apos;t the point. The point
+              is that no vendor contract at any price was going to close this
+              gap. It took someone who carried a number for twenty years and
+              decided to stop waiting.
+            </p>
+          </motion.div>
 
-        {/* Stats row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Progress ring */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
+          {/* Right-side pull-quote */}
+          <motion.aside
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="glass-card p-8 flex flex-col items-center justify-center"
+            className="md:w-64 md:pl-10 md:border-l md:border-border"
           >
-            <div className="relative">
-              <ProgressRing inView={isInView} />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-3xl font-bold font-[family-name:var(--font-display)] text-accent">
-                  {isInView ? "99%" : "0%"}
-                </span>
-              </div>
+            <div className="mb-6">
+              <p className={`${caseLabel} mb-2`}>What they charged</p>
+              <p
+                className={`${serif} text-text-muted line-through decoration-accent/60`}
+                style={{
+                  fontSize: "2rem",
+                  fontWeight: 420,
+                  lineHeight: 1,
+                }}
+              >
+                $22,300
+              </p>
+              <p className={`${caseLabel} mt-1 lowercase`}>per month</p>
             </div>
-            <span className="text-text-secondary text-sm mt-4">Cost Reduction</span>
-          </motion.div>
-
-          {/* Annual savings */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="glass-card p-8 flex flex-col items-center justify-center"
-          >
-            <span className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)] text-accent text-glow">
-              <AnimatedCounter value={264} prefix="$" suffix="K+" />
-            </span>
-            <span className="text-text-secondary text-sm mt-4">Saved Annually</span>
-          </motion.div>
-
-          {/* Events tracked */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.7 }}
-            className="glass-card p-8 flex flex-col items-center justify-center"
-          >
-            <span className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)] text-text">
-              <AnimatedCounter value={2864} suffix="+" />
-            </span>
-            <span className="text-text-secondary text-sm mt-4">Events Tracked (30d)</span>
-          </motion.div>
+            <div>
+              <p className={`${caseLabel} mb-2 text-accent`}>What it costs now</p>
+              <p
+                className={`${serif} text-text`}
+                style={{
+                  fontSize: "2.75rem",
+                  fontWeight: 420,
+                  lineHeight: 1,
+                }}
+              >
+                $500
+              </p>
+              <p className={`${caseLabel} mt-1 lowercase`}>per month</p>
+            </div>
+            <div className="mt-6 pt-5 border-t border-border">
+              <p
+                className={`${serif} text-accent italic leading-snug`}
+                style={{ fontSize: "1rem", fontWeight: 420 }}
+              >
+                The cost is the footnote. The capability is the case.
+              </p>
+            </div>
+          </motion.aside>
         </div>
-
-        {/* Service provider strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 1 }}
-          className="mt-12 flex flex-wrap justify-center gap-3"
-        >
-          {[
-            "Anthropic",
-            "OpenAI",
-            "Google Cloud",
-            "DataForSEO",
-            "Apify",
-            "Exa",
-            "ElevenLabs",
-            "Brandfetch",
-            "Cloudflare R2",
-            "HubSpot",
-            "Sailthru",
-            "Naviga",
-          ].map((provider) => (
-            <span
-              key={provider}
-              className="px-3 py-1 rounded-full border border-border text-xs text-text-muted font-[family-name:var(--font-mono)]"
-            >
-              {provider}
-            </span>
-          ))}
-        </motion.div>
       </div>
     </SectionWrapper>
   );

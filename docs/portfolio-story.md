@@ -1,5 +1,63 @@
 # Brian Kennett Portfolio Story Blueprint
 
+## 2026-04-11 — Direction Lock (supersedes sections below where they conflict)
+
+Brian is employed. The site is not a job search. It's an **"if-you-know-you-know" artifact** — a confident, quiet piece of work you wander into, not a pitch you're handed. The first version over-indexed on selling. This revision pulls that out.
+
+**Posture:**
+- Never ask for anything. No CTAs. No "let's build something together." No contact form as the destination. The site doesn't close — it exists.
+- Never announce. No "I'm excited," "passionate," "available," "looking." No resume-chip strip. No metrics grid at the top.
+- Write like someone who already knows Brian is in the room. State things as observations, not wins.
+- Proof is inline, buried in the work. Numbers only show up where a specific number is doing a specific job.
+
+**What to kill from v1:**
+- Hero pre-title `VP, Digital Advertising · AI-First Builder` (resume line)
+- Hero `$22,000/month → $500 · then I made it smarter than anything on the market` (ROI stat masquerading as tagline; also violates the Claims & Proof rules further down)
+- Hero chip strip `$40M Revenue Builder · 92% Client Retention · ...` (resume bullets)
+- `Talk to the builder. No pitch deck. No filtered version. Just the guy who built it all.` (pitch-mode framing — IYKYK never explains itself)
+- `ByTheNumbers` as a standalone section
+- Page metadata copy that sells ("VP of Digital Advertising who replaced $22,000/month...")
+
+**What to keep (this is already the right voice):**
+- The `Story` component's paragraphs, especially the local-journalism mission kicker. That's the moral anchor the rest earns.
+- The orange-on-dark identity, used sparingly — accent, not chrome.
+- The ecosystem framing: systems, not projects.
+
+**Tone rules (run every line through these):**
+1. Observation > claim.
+2. No self-introduction. No "I am" statements that describe the writer.
+3. Specific > general. Real names of systems, real numbers, real dates.
+4. Dry > earnest. Craftsman talking about their shop, not a founder pitching.
+
+---
+
+## 2026-04-11 — The actual site direction
+
+**Hero: Live System Console.** Not a headline with a tagline. The page loads and you're looking into the operating system as an editorial typographic readout.
+
+- Full viewport, left-aligned, hairline rules, generous negative space. Closer to a Bloomberg terminal or a print broadsheet than a SaaS landing page. No cards, no mesh gradients, no centered motion-fade-in headlines.
+- Top bar: `BRIAN KENNETT · OPERATOR · BUILDER` on the left, `ST PAUL · 06:53 CDT · ALL SYSTEMS NOMINAL` on the right, in wide-tracked mono small caps.
+- Sections, stacked: `SYSTEMS` (the ecosystem as a single inline list), `LAST SHIPPED` (recent commits as typographic rows), `RUNNING` (current background tasks), `THIS WEEK` (four key numbers as small-cap labels over values).
+- Bottom strip: `⌘K` for a command palette (phase 2), right-aligned `scroll · read · leave`.
+- What's alive: clock ticks real-time, relative timestamps age ("14m ago" → "15m ago"), accent dot pulses, values can subtly flash on change.
+- Typography: JetBrains Mono for the console, wide letter-spacing on section labels (not a serif).
+- No framer-motion on the hero. The motion is the data, not the chrome. CSS keyframe pulse for the status dot, that's it.
+
+**Data source: seeded with live motion (Option B).** All repos are private, no GitHub API. A `lib/console-data.ts` manifest holds static seed values the user updates by hand. The hero ticks the clock and ages timestamps client-side so it feels alive without wiring a backend. Phase 2 can upgrade to real data from private sources without changing the UI contract.
+
+**What happens below the fold in phase 1:**
+- Story (untouched — it's already the right voice)
+- Everything else from the current build stays, but loses its job-seeker chrome. `CostRevolution` and `TheLeap` get re-titled or reframed later. `ByTheNumbers` gets pulled. `Talk to the builder` wrapper around AskBrian gets replaced.
+- Phase 2: ⌘K command palette becomes the primary nav; AskBrian moves inside it; case studies become their own routes; `SystemConstellation` upgrades to an elkjs-laid architecture diagram.
+
+**Stack assumptions (locked):**
+- Next.js 16.2.2 App Router (already)
+- React 19.2.4, Tailwind 4, Motion 12 (already)
+- AI SDK 6 + Vercel AI Gateway for Ask Brian (already, via the VPS agent's work)
+- No WebGL, no R3F for v1 — the console is pure typography. Keeps the craft bar honest: if the type isn't good enough on its own, nothing saves it.
+
+---
+
 ## Objective
 
 Build a portfolio site that does not read like a personal brand exercise.

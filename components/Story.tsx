@@ -5,8 +5,9 @@ import SectionWrapper from "./ui/SectionWrapper";
 
 const paragraphs = [
   {
-    text: "I grew a local digital advertising business to $40 million in annual revenue with industry-leading margins and a 92% client retention rate. While running that operation, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
+    text: "grew a local digital advertising business to $40 million in annual revenue with industry-leading margins and a 92% client retention rate. While running that operation, I watched enterprise tools burn through our budget \u2014 $22,000 a month for platforms that delivered generic reports nobody acted on.",
     highlight: false,
+    dropCap: "I",
   },
   {
     text: "No CS degree. No engineering team. No venture funding. Just twenty years of domain expertise and a conviction that the people who understand the problem should be the ones building the solution.",
@@ -28,23 +29,24 @@ const paragraphs = [
 
 export default function Story() {
   return (
-    <SectionWrapper id="story" className="py-32 md:py-40">
-      <div className="max-w-3xl mx-auto">
+    <SectionWrapper id="story" className="py-24 md:py-32">
+      <div className="max-w-3xl mx-auto px-6 md:px-12 lg:px-16">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-4 mb-16"
+          className="flex items-baseline gap-4 mb-12"
         >
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <span className="text-accent text-xs tracking-[0.3em] uppercase font-[family-name:var(--font-mono)]">
-            The Story
+          <span className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-accent">
+            Leader
           </span>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
+          <span className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-text-secondary">
+            The mission
+          </span>
         </motion.div>
 
-        <div className="space-y-8">
+        <div className="space-y-8 font-[family-name:var(--font-body)]">
           {paragraphs.map((p, i) => (
             <motion.p
               key={i}
@@ -58,6 +60,20 @@ export default function Story() {
                   : "text-text-secondary"
               }`}
             >
+              {p.dropCap && (
+                <span
+                  className="font-[family-name:var(--font-display)] text-text float-left mr-2 mt-[0.08em]"
+                  style={{
+                    fontSize: "4.25em",
+                    lineHeight: "0.82",
+                    fontWeight: 500,
+                    letterSpacing: "-0.02em",
+                  }}
+                  aria-hidden
+                >
+                  {p.dropCap}
+                </span>
+              )}
               {p.text}
             </motion.p>
           ))}
