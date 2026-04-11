@@ -1,167 +1,123 @@
-export const systems = [
+// Editorial feature-first catalog for the ecosystem map and capability grid.
+// Internal codenames are kept as metadata, never shown as headlines.
+
+export const systems: {
+  id: string;
+  name: string;
+  label: string;
+  description: string;
+  features: string[];
+  tech: string[];
+}[] = [
   {
-    id: "compass",
-    name: "Compass",
-    label: "The Flagship",
+    id: "planning",
+    name: "Media Planning & Orders",
+    label: "The flagship",
     description:
-      "Full media planning & order management platform with AI-powered prospect research, contract-aware pricing, and end-to-end order lifecycle management.",
+      "An end-to-end operating system for selling media: prospect research, contract-aware pricing, rate exceptions, order generation, amendment workflows, and full CRM bridge.",
     features: [
-      "AI-powered agentic prospect research",
-      "Contract-aware pricing engine (5-level resolver)",
-      "175+ database tables",
-      "Real-time inventory (GAM, Sailthru, Naviga)",
-      "HubSpot full-lifecycle CRM sync",
-      "PDF/PPTX battle card generation",
-      "Seasonal pricing & rate exception workflows",
+      "Agentic prospect research with multi-provider AI",
+      "Five-level contract-aware rate resolver",
+      "175+ relational tables, production Postgres",
+      "Real-time inventory from ad server, email, and print",
+      "Bidirectional CRM sync for deals and line items",
+      "PDF & deck generation in the strategist's voice",
     ],
-    tech: ["React", "Express", "PostgreSQL", "Clerk", "Trigger.dev"],
-    color: "#FF9900",
+    tech: ["React", "TypeScript", "Postgres", "Clerk", "Trigger.dev"],
   },
   {
-    id: "compass-v2",
-    name: "Compass V2",
-    label: "The Evolution",
+    id: "pipeline",
+    name: "Agentic Analysis Pipeline",
+    label: "The next generation",
     description:
-      "Monorepo architecture powering the next generation. Agentic analysis pipeline with ~3,000 lines of orchestration logic.",
+      "A 3,000-line agentic pipeline that resolves a business, discovers competitors, enriches SEO and social signals, runs strategic analysis, and returns a ready-to-review plan.",
     features: [
-      "Monorepo (pnpm workspaces)",
-      "~3,000 line agentic pipeline",
-      "Trigger.dev task orchestration",
-      "Shared packages ecosystem",
+      "Seven-stage agentic orchestration",
+      "Multi-model provider routing",
+      "Monorepo with shared schema and packages",
+      "Durable execution via Trigger.dev",
     ],
     tech: ["TypeScript", "Trigger.dev", "Drizzle", "Neon"],
-    color: "#FFB347",
   },
   {
-    id: "flux",
-    name: "Flux",
-    label: "The Orchestrator",
+    id: "forecasting",
+    name: "Forecasting & Operations",
+    label: "The operations layer",
     description:
-      "Signal-weighted sales forecasting and project orchestration. Connects HubSpot, NinjaCat, and internal systems into a unified operations layer.",
+      "The ops layer across account management, execution, and revenue. Signal-weighted pipeline forecasting, weekly snapshots, fulfillment health, and Slack-integrated alerts.",
     features: [
-      "6-bucket pipeline scoring (0-100)",
-      "30/60/90 day revenue forecasts",
-      "Kanban with risk detection",
-      "Slack-integrated alerts",
-      "Enterprise cost governance ($264K saved)",
-      "HubSpot + NinjaCat sync",
+      "Six-dimension pipeline scoring",
+      "Thirty / sixty / ninety day revenue forecasts",
+      "Fulfillment health + SLA tracking",
+      "Enterprise cost governance dashboard",
     ],
-    tech: ["Next.js", "Neon", "HubSpot API", "Snowflake"],
-    color: "#FF6B35",
+    tech: ["Next.js", "Neon", "HubSpot", "Snowflake"],
   },
   {
-    id: "forge",
-    name: "Forge",
-    label: "The Builder",
+    id: "compliance",
+    name: "Political, Legal & Creative Review",
+    label: "The review orchestrator",
     description:
-      "Standalone application platform with dual authentication and AI-powered compliance analysis.",
+      "Submission intake, automated first-pass analysis, human review loops, legal escalation, and a full audit trail for the messy regulated workflows weak software collapses on.",
     features: [
-      "Clerk + Passport dual auth",
-      "Compliance analysis pipeline",
-      "Trigger.dev integration",
-      "Cloudflare R2 storage",
+      "AI-assisted compliance evaluation",
+      "Human-in-the-loop review and escalation",
+      "Submission + artifact storage",
+      "Event-driven fulfillment handoffs",
     ],
-    tech: ["React", "Express", "Clerk", "Passport"],
-    color: "#E8730C",
+    tech: ["React", "Express", "Clerk", "Cloudflare R2"],
   },
   {
-    id: "worker",
-    name: "Worker",
-    label: "The Engine Room",
+    id: "documents",
+    name: "Document Intelligence",
+    label: "Operational memory",
     description:
-      "Background job processing powering async operations across the entire ecosystem.",
+      "Parsing, indexing, and semantic retrieval over enterprise documents. Multi-tenant processing with chat over the corpus and access controls.",
     features: [
-      "BullMQ + Trigger.dev",
-      "HubSpot order sync automation",
-      "Document processing pipeline",
-      "Cross-system orchestration",
+      "LlamaCloud parsing pipeline",
+      "Vector search + semantic retrieval",
+      "Tenant-scoped access",
+      "Chat over the corpus",
     ],
-    tech: ["Node.js", "BullMQ", "Trigger.dev", "Redis"],
-    color: "#CC7A00",
-  },
-  {
-    id: "st-docs",
-    name: "Document Center",
-    label: "Enterprise",
-    description:
-      "Document processing and AI-powered analysis for enterprise newsroom operations.",
-    features: [
-      "Document parsing & indexing",
-      "AI submission analysis",
-      "Cloudflare R2 storage",
-      "Multi-tenant processing",
-    ],
-    tech: ["Next.js 15", "Clerk", "Neon", "LlamaCloud"],
-    color: "#FFAA33",
-  },
-  {
-    id: "mn-shield",
-    name: "MN Digital Shield",
-    label: "Protection",
-    description: "Digital protection and compliance platform for Minnesota organizations.",
-    features: ["Compliance monitoring", "Digital protection workflows", "Risk assessment"],
-    tech: ["Next.js", "TypeScript"],
-    color: "#D4860B",
-  },
-  {
-    id: "fn-docs",
-    name: "Documentation Hub",
-    label: "Source of Truth",
-    description:
-      "Centralized documentation for the entire ecosystem. 27+ pages covering every system, API, and integration.",
-    features: [
-      "27+ documentation pages",
-      "Mermaid architecture diagrams",
-      "Single source of truth",
-      "Replaced all local docs",
-    ],
-    tech: ["Docusaurus 3", "Vercel", "Mermaid"],
-    color: "#B37300",
+    tech: ["Next.js", "Clerk", "Neon", "LlamaCloud"],
   },
 ];
 
-export const spotlights = [
+export const spotlights: { title: string; description: string }[] = [
   {
-    icon: "brain",
-    title: "Agentic AI Research",
+    title: "Agentic AI prospect research",
     description:
-      "Multi-stage intelligence pipeline: business resolution, competitor discovery, SEO profiling, social analysis, and strategic recommendations. Not keyword reports \u2014 real competitive intelligence powered by Claude Opus, GPT-5, Gemini, and specialized APIs.",
+      "A multi-stage intelligence pipeline: business resolution, competitor discovery, SEO profiling, social analysis, and strategic recommendations. Not keyword reports — real competitive intelligence powered by multiple frontier models.",
   },
   {
-    icon: "dollar",
-    title: "Enterprise Cost Governance",
+    title: "Enterprise cost governance",
     description:
-      "Real-time spend tracking across 15+ service providers. Budget alerts, coverage gap detection, spend reconciliation. Replaced a $22,300/mo legacy platform with a less than $500/mo custom build. The tool that saves $264K/year.",
+      "Real-time spend tracking across fifteen-plus service providers. Budget alerts, coverage gap detection, spend reconciliation, and forecast-aware procurement.",
   },
   {
-    icon: "layers",
-    title: "Contract-Aware Pricing",
+    title: "Contract-aware pricing engine",
     description:
-      "5-level rate fallback engine: contracted override, tier rate, catalog lookup, legacy rates, hardcoded fallback. Handles volume discounts, seasonal multipliers, and contract drawdown tracking.",
+      "Five-level rate fallback: contracted override, tier rate, catalog lookup, legacy rate, safe default. Handles volume discounts, seasonal multipliers, and contract drawdown tracking.",
   },
   {
-    icon: "sync",
-    title: "Full-Stack HubSpot Bridge",
+    title: "Full-stack HubSpot bridge",
     description:
-      "Bidirectional CRM sync: companies, deals, contacts, fulfillment pipeline, behavioral events, and 30+ structured line item properties. Not a connector \u2014 a full operating bridge between systems.",
+      "Bidirectional CRM sync of companies, deals, contacts, fulfillment pipeline, behavioral events, and thirty-plus structured line-item properties. Not a connector — an operating bridge between systems.",
   },
   {
-    icon: "calendar",
-    title: "Real-Time Inventory",
+    title: "Real-time inventory",
     description:
-      "Live availability from Google Ad Manager, Sailthru email lists, and Naviga print placements. Hold system with expiry, conflict detection, calendar visualization, and multi-source reconciliation.",
+      "Live availability from the ad server, email lists, and print placements. A hold system with expiry, conflict detection, calendar visualization, and multi-source reconciliation.",
   },
   {
-    icon: "chart",
-    title: "Sales Forecasting Engine",
+    title: "Signal-weighted forecasting",
     description:
-      "Signal-weighted pipeline scoring across 6 dimensions: deal stage, activity, Compass data, velocity, temporal patterns, and historical win rates. Commit/likely/upside/longshot tiers with automated weekly snapshots.",
+      "Pipeline scoring across six dimensions: deal stage, activity, Compass data, velocity, temporal patterns, and historical win rates. Commit / likely / upside / longshot tiers, automated weekly snapshots.",
   },
   {
-    icon: "bot",
-    title: "Domain-Aware AI Assistants",
+    title: "Domain-aware AI assistants",
     description:
-      "Custom AI copilots embedded directly into the workflow. These aren\u2019t generic chatbots \u2014 they\u2019re trained on your data, your clients, your products. Ask questions in plain English and get answers grounded in real business context, competitive intelligence, and historical performance.",
+      "Custom copilots embedded directly into the workflow. Not generic chatbots — trained on the data, the clients, the products. Answers grounded in real business context and historical performance.",
   },
 ];
 

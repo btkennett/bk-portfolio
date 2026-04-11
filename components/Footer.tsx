@@ -2,93 +2,92 @@
 
 import { motion } from "framer-motion";
 
-export default function Footer() {
-  return (
-    <footer className="relative py-32 md:py-40 px-6 md:px-12 lg:px-20 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
+const caseLabel =
+  "font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-text-secondary";
+const serif = "font-[family-name:var(--font-display)]";
+const body = "font-[family-name:var(--font-body)]";
 
-      <div className="relative z-10 max-w-3xl mx-auto text-center">
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16 border-t border-text">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex items-baseline gap-4 mb-6">
+          <span className={`${caseLabel} text-accent`}>Colophon</span>
+          <span className={caseLabel}>— fin.</span>
+        </div>
+
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-[family-name:var(--font-display)] font-bold mb-6"
+          className={`${serif} text-text leading-[1.02] tracking-[-0.02em] mb-10`}
+          style={{
+            fontSize: "clamp(2rem, 4.5vw, 3.75rem)",
+            fontWeight: 420,
+          }}
         >
-          Let&apos;s talk.
+          This is the work.
+          <br />
+          <span className="italic text-accent">
+            The rest is just an address.
+          </span>
         </motion.h2>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-text-secondary text-lg mb-12 max-w-xl mx-auto"
+          transition={{ delay: 0.15 }}
+          className={`${body} text-text-secondary max-w-3xl space-y-5`}
+          style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
         >
-          Investment. Partnership. Consulting. Or just a conversation about what&apos;s possible when domain experts build their own tools.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
-          <a
-            href="https://www.linkedin.com/in/briankennett/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-accent text-black font-semibold font-[family-name:var(--font-display)] text-lg hover:bg-accent/90 transition-colors glow-orange"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
+          <p>
+            Set in{" "}
+            <span className="italic text-text">Fraunces</span> and{" "}
+            <span className="italic text-text">Newsreader</span>, with{" "}
+            <span className="italic text-text">Instrument Sans</span> for the
+            chrome. Written and built by Brian Kennett. Published from
+            Minneapolis, Minnesota — a city with a newsroom worth saving.
+          </p>
+          <p>
+            The software in these pages runs in production for a local media
+            business. The systems, the numbers, and the ticker are drawn from
+            that work. Correspondence, counsel, and the occasional good
+            question find me at{" "}
+            <a
+              href="https://www.linkedin.com/in/briankennett/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors"
             >
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-            Connect on LinkedIn
-          </a>
-
-          <a
-            href="mailto:Btkennett@gmail.com"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border text-text font-[family-name:var(--font-display)] text-lg hover:border-accent/40 hover:text-accent transition-colors"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              LinkedIn
+            </a>{" "}
+            or{" "}
+            <a
+              href="mailto:btkennett@gmail.com"
+              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors"
             >
-              <rect width="20" height="16" x="2" y="4" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-            Get in Touch
-          </a>
+              btkennett@gmail.com
+            </a>
+            .
+          </p>
         </motion.div>
 
-        {/* Bottom line */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.3 }}
+          className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row md:items-baseline md:justify-between gap-3"
         >
-          <div className="h-px bg-border mb-8" />
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-text-muted text-sm font-[family-name:var(--font-mono)]">
-              Built with AI. Obviously.
-            </p>
-            <p className="text-text-muted text-sm">
-              &copy; {new Date().getFullYear()} Brian Kennett
-            </p>
-          </div>
+          <p className={caseLabel}>
+            &copy; {year} · Brian Kennett · All rights reserved
+          </p>
+          <p className={`${caseLabel} italic`}>
+            Built with the same stack the rest of it runs on.
+          </p>
         </motion.div>
       </div>
     </footer>
