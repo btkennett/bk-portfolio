@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Sora, JetBrains_Mono } from "next/font/google";
+import { Outfit, Sora, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -17,6 +17,13 @@ const sora = Sora({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const askSerif = Libre_Baskerville({
+  variable: "--font-ask-serif",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -46,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${sora.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${outfit.variable} ${sora.variable} ${jetbrainsMono.variable} ${askSerif.variable} antialiased`}
     >
       <body className="min-h-screen bg-bg text-text">{children}</body>
     </html>

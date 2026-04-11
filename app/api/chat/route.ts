@@ -1,4 +1,4 @@
-import { streamText } from 'ai';
+import { streamText, convertToModelMessages } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { NextRequest } from 'next/server';
 
@@ -19,15 +19,16 @@ Be helpful, technically accurate, and lean into the "mad scientist who actually 
 export async function POST(req: NextRequest) {
   try {
     const { messages } = await req.json();
+    const modelMessages = await convertToModelMessages(messages);
 
     const result = streamText({
       model: openai('gpt-4o-mini'), // Fast and cost-effective. Change to gpt-4o or claude-3-5-sonnet if desired.
       system: systemPrompt,
-      messages,
+      messages: modelMessages,
       temperature: 0.85,
     });
 
-    return result.toTextStreamResponse();
+    return result.toUIMessageStreamResponse({ originalMessages: messages });
   } catch (error) {
     console.error('Chat API error:', error);
     return new Response(
