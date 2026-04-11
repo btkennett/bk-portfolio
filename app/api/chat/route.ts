@@ -1,6 +1,8 @@
-import { streamText, convertToModelMessages } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { streamText, convertToModelMessages, gateway } from 'ai';
 import { NextRequest } from 'next/server';
+
+/** Vercel AI Gateway — set `AI_GATEWAY_API_KEY` (Vercel → Storage → AI Gateway, or link env in project settings). */
+const chatModel = gateway('openai/gpt-4o-mini');
 
 export const runtime = 'edge';
 
@@ -22,7 +24,7 @@ export async function POST(req: NextRequest) {
     const modelMessages = await convertToModelMessages(messages);
 
     const result = streamText({
-      model: openai('gpt-4o-mini'), // Fast and cost-effective. Change to gpt-4o or claude-3-5-sonnet if desired.
+      model: chatModel,
       system: systemPrompt,
       messages: modelMessages,
       temperature: 0.85,
