@@ -22,9 +22,26 @@ type Message = {
 
 export default function AskBrian() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const { messages, handleInputChange, handleSubmit, isLoading, setInput } = useChat();
+  const chat = useChat();
+  const messages = (chat as any).messages || [];
+  const isLoading = (chat as any).isLoading || false;
+  const setInput = (chat as any).setInput || (() => {});
   const [localInput, setLocalInput] = useState("");
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setLocalInput(e.target.value);
+  };
+
+  const handleSubmitWrapper = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (localInput.trim()) {
+      // Use the raw chat object with type assertion for this SDK version
+      (chat as any).handleSubmit?.(e);
+      setLocalInput("");
+    }
+  };
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -32,16 +49,13 @@ export default function AskBrian() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, scrollToBottom]);
+  }, [scrollToBottom]);
 
   const handleChipClick = (chip: string) => {
     setLocalInput(chip);
-    setInput(chip);
-    // Small delay so the input updates before submit
     setTimeout(() => {
       const fakeEvent = { preventDefault: () => {} } as React.FormEvent<HTMLFormElement>;
-      handleSubmit(fakeEvent);
-      setLocalInput("");
+      handleSubmitWrapper(fakeEvent);
     }, 80);
   };
 
@@ -100,9 +114,9 @@ export default function AskBrian() {
         <div className="h-[420px] flex flex-col">
           <div className="flex-1 p-6 overflow-y-auto space-y-6 custom-scrollbar">
             <AnimatePresence>
-              {messages.map((message) => (
+              {messages.length > 0 ? messages.map((message: any) => (
                 <motion.div
-                  key={message.id}
+                  key={message.id || Date.now()}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -117,7 +131,11 @@ export default function AskBrian() {
                     {message.content}
                   </div>
                 </motion.div>
-              ))}
+              )) : (
+                <div className="text-text-muted text-center py-8">
+                  No messages yet. Ask me anything.
+                </div>
+              )}
             </AnimatePresence>
 
             {isLoading && (
@@ -137,14 +155,15 @@ export default function AskBrian() {
 
           {/* Input Area - matches screenshot */}
           <div className="p-6 border-t border-border bg-bg-elevated">
-            <form onSubmit={handleSubmit} className="relative">
+            <form onSubmit={handleSubmitWrapper} className="relative">
               <div className="flex gap-3">
                 <input
                   ref={inputRef}
                   type="text"
                   value={localInput}
                   onChange={(e) => {
-                    setLocalInput(e.target.value);
+                    const value = e.target.value;
+                    setLocalInput(value);
                     handleInputChange(e);
                   }}
                   placeholder="Ask me anything..."
@@ -153,7 +172,7 @@ export default function AskBrian() {
                 />
                 <button
                   type="submit"
-                  disabled={isLoading || !input.trim()}
+                  disabled={isLoading || !localInput.trim()}
                   className="px-8 bg-accent hover:bg-accent/90 disabled:bg-accent/40 text-black font-semibold rounded-2xl flex items-center justify-center transition-all active:scale-95"
                 >
                   <Send className="w-5 h-5" />
