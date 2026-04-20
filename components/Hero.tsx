@@ -10,6 +10,7 @@ import {
   thisWeek,
   ticker,
 } from "@/lib/console-data";
+import { formatEditionDate } from "@/lib/masthead";
 
 function formatClock(d: Date): string {
   const hh = String(d.getHours()).padStart(2, "0");
@@ -42,18 +43,22 @@ const body = "font-[family-name:var(--font-body)]";
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
   const [clock, setClock] = useState("");
+  const [edition, setEdition] = useState("");
   const [driftMinutes, setDriftMinutes] = useState(0);
 
   useEffect(() => {
-    setMounted(true);
     const start = Date.now();
     const update = () => {
       const now = new Date();
       setClock(formatClock(now));
+      setEdition(formatEditionDate(now));
       setDriftMinutes(Math.floor((now.getTime() - start) / 60_000));
     };
-    update();
     const id = window.setInterval(update, 1_000);
+    queueMicrotask(() => {
+      setMounted(true);
+      update();
+    });
     return () => window.clearInterval(id);
   }, []);
 
@@ -96,7 +101,9 @@ export default function Hero() {
           </div>
           <div className="flex items-baseline gap-3">
             <span className="hidden sm:inline">Vol. VII</span>
-            <span className="text-accent">№ 04.11</span>
+            <span suppressHydrationWarning className="text-accent">
+              {mounted && edition ? `№ ${edition}` : "№ ——.——"}
+            </span>
             <span className="text-text-muted hidden sm:inline">·</span>
             <span className="hidden sm:inline">{operatorMeta.location}</span>
             <span className="text-text-muted">·</span>

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { formatEditionDateForOg } from "@/lib/masthead";
 
 export const alt = "Brian Kennett — Operator. Builder. Systems for local media.";
 export const size = { width: 1200, height: 630 };
@@ -34,6 +35,7 @@ async function loadGoogleFontTTF(
 
 export default async function Image() {
   const fraunces = await loadGoogleFontTTF("Fraunces", 500);
+  const edition = formatEditionDateForOg(new Date());
 
   return new ImageResponse(
     (
@@ -67,7 +69,7 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex" }}>
             <span>VOL. VII</span>
-            <span style={{ color: "#B23A1F", margin: "0 12px" }}>№ 04.11</span>
+            <span style={{ color: "#B23A1F", margin: "0 12px" }}>№ {edition}</span>
             <span style={{ color: "#8A8780" }}>·</span>
             <span style={{ marginLeft: 12 }}>MINNEAPOLIS</span>
           </div>
