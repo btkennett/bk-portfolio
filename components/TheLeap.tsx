@@ -66,6 +66,7 @@ export default function TheLeap() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="relative"
           >
             <h3 className={`${caseLabel} pb-3 border-b border-text-muted/40`}>
               The industry standard
@@ -74,16 +75,20 @@ export default function TheLeap() {
               {beforeItems.map((item, i) => (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.1 * i }}
-                  className="flex items-baseline gap-3"
+                  transition={{ delay: 0.1 * i, duration: 0.4 }}
+                  className="flex items-baseline gap-3 group cursor-default"
                 >
-                  <span className="text-text-muted/60 font-[family-name:var(--font-mono)] text-xs shrink-0">
+                  <motion.span 
+                    className="text-text-muted/60 font-[family-name:var(--font-mono)] text-xs shrink-0 group-hover:text-accent transition-colors"
+                    whileHover={{ rotate: 90 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     ×
-                  </span>
-                  <span>{item}</span>
+                  </motion.span>
+                  <span className="group-hover:text-text-secondary transition-colors">{item}</span>
                 </motion.li>
               ))}
             </ul>
@@ -94,7 +99,17 @@ export default function TheLeap() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
+            className="relative"
           >
+            {/* Decorative accent dot */}
+            <motion.div 
+              className="absolute -left-8 top-0 w-2 h-2 bg-accent rounded-full hidden md:block"
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, type: "spring" }}
+            />
+            
             <h3 className={`${caseLabel} text-accent pb-3 border-b border-accent/50`}>
               What I built
             </h3>
@@ -102,16 +117,22 @@ export default function TheLeap() {
               {afterItems.map((item, i) => (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
+                  initial={{ opacity: 0, x: 10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.1 * i + 0.2 }}
-                  className="flex items-baseline gap-3"
+                  transition={{ delay: 0.1 * i + 0.2, duration: 0.4 }}
+                  className="flex items-baseline gap-3 group cursor-default"
                 >
-                  <span className="text-accent font-[family-name:var(--font-mono)] text-xs shrink-0">
+                  <motion.span 
+                    className="text-accent font-[family-name:var(--font-mono)] text-xs shrink-0"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 * i + 0.3, type: "spring", stiffness: 400 }}
+                  >
                     ✓
-                  </span>
-                  <span>{item}</span>
+                  </motion.span>
+                  <span className="group-hover:translate-x-1 transition-transform">{item}</span>
                 </motion.li>
               ))}
             </ul>

@@ -73,6 +73,145 @@ body {
 .noise-overlay::after { content: none; }
 .scroll-indicator { display: none; }
 
+/* --- Subtle paper texture overlay --- */
+.paper-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* --- Decorative accent dash --- */
+.accent-dash {
+  position: relative;
+}
+.accent-dash::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.5rem;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+/* --- Animated underline on hover --- */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background: var(--color-accent);
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* --- Pull quote decorative marker --- */
+.pull-quote-marker {
+  position: relative;
+}
+.pull-quote-marker::before {
+  content: "\201C";
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.15;
+  position: absolute;
+  left: -0.5rem;
+  top: -1.5rem;
+}
+
+/* --- Section divider with ornament --- */
+.section-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-ornament::before,
+.section-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+.section-ornament-inner {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+}
+
+/* --- Animated gradient accent line --- */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animated-accent-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-bg), var(--color-accent));
+  background-size: 200% 100%;
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+/* --- Stagger animation delays --- */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* --- Floating animation --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* --- Subtle pulse --- */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.animate-subtle-pulse {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+/* --- Scale on hover --- */
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* --- Ink blot decoration --- */
+.ink-blot {
+  position: relative;
+}
+.ink-blot::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  top: 50%;
+  right: -1rem;
+  transform: translateY(-50%);
+}
+
 /* --- Scrollbars on cream panels --- */
 .custom-scrollbar::-webkit-scrollbar,
 .custom-scrollbar-ask::-webkit-scrollbar {

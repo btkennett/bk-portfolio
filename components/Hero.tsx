@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   capabilities,
   lastShipped,
@@ -70,10 +71,21 @@ export default function Hero() {
     ["Prod Tasks", thisWeek.productionTasks],
   ];
 
+  const { scrollY } = useScroll();
+  const headerOpacity = useTransform(scrollY, [0, 100], [1, 0.9]);
+  const nameY = useTransform(scrollY, [0, 300], [0, 30]);
+  const nameOpacity = useTransform(scrollY, [0, 400], [1, 0.85]);
+
   return (
     <section className="relative min-h-[100svh] bg-bg text-text flex flex-col">
       {/* Masthead strip */}
-      <header className="px-6 md:px-12 lg:px-16 pt-8 md:pt-10 pb-4">
+      <motion.header 
+        className="px-6 md:px-12 lg:px-16 pt-8 md:pt-10 pb-4"
+        style={{ opacity: headerOpacity }}
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div
           className={`${smallCaps} text-text-secondary flex items-baseline justify-between gap-6`}
         >
@@ -93,7 +105,7 @@ export default function Hero() {
             </span>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Double rule — broadsheet masthead divider */}
       <div className="px-6 md:px-12 lg:px-16">
@@ -102,22 +114,38 @@ export default function Hero() {
       </div>
 
       {/* MASTHEAD NAME */}
-      <div className="px-6 md:px-12 lg:px-16 pt-10 md:pt-16 pb-6 md:pb-10">
-        <div className="h-[2px] md:h-[3px] w-14 md:w-20 bg-accent mb-5 md:mb-7" />
-        <h1
+      <motion.div 
+        className="px-6 md:px-12 lg:px-16 pt-10 md:pt-16 pb-6 md:pb-10"
+        style={{ y: nameY, opacity: nameOpacity }}
+      >
+        <motion.div 
+          className="h-[2px] md:h-[3px] w-14 md:w-20 bg-accent mb-5 md:mb-7"
+          initial={{ scaleX: 0, originX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+        />
+        <motion.h1
           className={`${serif} text-text leading-[0.88] tracking-[-0.035em] wordmark-breathe select-none`}
           style={{
             fontSize: "clamp(3.25rem, 11vw, 15rem)",
             fontWeight: 420,
             fontOpticalSizing: "auto",
           }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
           Brian Kennett
-        </h1>
-      </div>
+        </motion.h1>
+      </motion.div>
 
       {/* Editorial dek */}
-      <div className="px-6 md:px-12 lg:px-16 pb-10 md:pb-14 max-w-4xl">
+      <motion.div 
+        className="px-6 md:px-12 lg:px-16 pb-10 md:pb-14 max-w-4xl"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
+      >
         <p
           className={`${body} italic text-text-secondary leading-[1.3]`}
           style={{
@@ -127,7 +155,7 @@ export default function Hero() {
           Twenty years on the commercial side of local media — now building
           the software the business actually needs.
         </p>
-      </div>
+      </motion.div>
 
       {/* Hairline before the column grid */}
       <div className="mx-6 md:mx-12 lg:mx-16 h-px bg-border" />
@@ -136,27 +164,55 @@ export default function Hero() {
       <div className="flex-1 px-6 md:px-12 lg:px-16 py-8 md:py-12">
         <div className="grid grid-cols-12 gap-x-6 md:gap-x-8 gap-y-10">
           {/* I. PRACTICE */}
-          <section className="col-span-12 md:col-span-6 lg:col-span-3">
+          <motion.section 
+            className="col-span-12 md:col-span-6 lg:col-span-3"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <h2 className={columnHead}>
               <span className="text-accent mr-2">I.</span>Practice
             </h2>
             <ul className={`${body} mt-4 space-y-1.5 text-text text-[15px] leading-snug`}>
-              {capabilities.map((c) => (
-                <li key={c}>{c}</li>
+              {capabilities.map((c, i) => (
+                <motion.li 
+                  key={c}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 + i * 0.05 }}
+                  className="hover:text-accent transition-colors cursor-default"
+                >
+                  {c}
+                </motion.li>
               ))}
             </ul>
-          </section>
+          </motion.section>
 
           {/* II. DISPATCHES */}
-          <section className="col-span-12 md:col-span-6 lg:col-span-4 lg:border-l lg:border-border lg:pl-6">
+          <motion.section 
+            className="col-span-12 md:col-span-6 lg:col-span-4 lg:border-l lg:border-border lg:pl-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <h2 className={columnHead}>
               <span className="text-accent mr-2">II.</span>Dispatches
             </h2>
             <div className="mt-4 space-y-4">
-              {shipped.slice(0, 5).map((c) => (
-                <article key={c.sha}>
+              {shipped.slice(0, 5).map((c, i) => (
+                <motion.article 
+                  key={c.sha}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.15 + i * 0.08 }}
+                  className="group cursor-default"
+                >
                   <h3
-                    className={`${serif} text-text leading-tight`}
+                    className={`${serif} text-text leading-tight group-hover:text-accent transition-colors`}
                     style={{ fontSize: "1.05rem", fontWeight: 520 }}
                   >
                     {c.title}
@@ -170,21 +226,39 @@ export default function Hero() {
                   >
                     {c.ago}
                   </p>
-                </article>
+                </motion.article>
               ))}
             </div>
-          </section>
+          </motion.section>
 
           {/* III. LIVE */}
-          <section className="col-span-12 md:col-span-6 lg:col-span-3 lg:border-l lg:border-border lg:pl-6">
+          <motion.section 
+            className="col-span-12 md:col-span-6 lg:col-span-3 lg:border-l lg:border-border lg:pl-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
             <h2 className={columnHead}>
               <span className="text-accent mr-2">III.</span>Live
             </h2>
             <div className="mt-4 space-y-4">
               {running.map((r, i) => (
-                <div key={`${r.title}-${i}`}>
+                <motion.div 
+                  key={`${r.title}-${i}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
+                >
                   <div className="flex items-baseline gap-2">
-                    <span className="text-accent text-sm">▸</span>
+                    <motion.span 
+                      className="text-accent text-sm"
+                      animate={{ opacity: [1, 0.5, 1] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      ▸
+                    </motion.span>
                     <h3
                       className={`${serif} text-text leading-tight`}
                       style={{ fontSize: "0.98rem", fontWeight: 520 }}
@@ -198,32 +272,45 @@ export default function Hero() {
                   <p className="pl-4 mt-0.5 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.18em] uppercase text-text-muted">
                     {r.status}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </section>
+          </motion.section>
 
           {/* IV. THIS WEEK */}
-          <section className="col-span-12 md:col-span-6 lg:col-span-2 lg:border-l lg:border-border lg:pl-6">
+          <motion.section 
+            className="col-span-12 md:col-span-6 lg:col-span-2 lg:border-l lg:border-border lg:pl-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             <h2 className={columnHead}>
               <span className="text-accent mr-2">IV.</span>This Week
             </h2>
             <dl className="mt-4 space-y-4">
-              {weeklyEntries.map(([label, value]) => (
-                <div key={label}>
+              {weeklyEntries.map(([label, value], i) => (
+                <motion.div 
+                  key={label}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.25 + i * 0.1 }}
+                  className="group"
+                >
                   <dt className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.2em] uppercase text-text-muted">
                     {label}
                   </dt>
                   <dd
-                    className={`${serif} text-text leading-none mt-1`}
+                    className={`${serif} text-text leading-none mt-1 group-hover:text-accent transition-colors`}
                     style={{ fontSize: "1.85rem", fontWeight: 420 }}
                   >
                     {value}
                   </dd>
-                </div>
+                </motion.div>
               ))}
             </dl>
-          </section>
+          </motion.section>
         </div>
       </div>
 

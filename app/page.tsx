@@ -8,16 +8,25 @@ import AIAdvantage from "@/components/AIAdvantage";
 import OnTheRecord from "@/components/OnTheRecord";
 import AskBrian from "@/components/AskBrian";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import SectionDivider from "@/components/ui/SectionDivider";
+import BackToTop from "@/components/ui/BackToTop";
 
 export default function Home() {
   return (
     <main className="overflow-x-hidden">
+      <ScrollProgress />
+      <BackToTop />
       <Hero />
+      <SectionDivider variant="ornament" />
       <Story />
+      <SectionDivider variant="dots" />
       <CostRevolution />
       <TheLeap />
+      <SectionDivider variant="ornament" />
       <FeatureSpotlights />
       <SystemConstellation />
+      <SectionDivider variant="dots" />
       <AIAdvantage />
       <OnTheRecord />
 

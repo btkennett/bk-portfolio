@@ -11,12 +11,43 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16 border-t border-text">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-baseline gap-4 mb-6">
-          <span className={`${caseLabel} text-accent`}>Colophon</span>
-          <span className={caseLabel}>— fin.</span>
-        </div>
+    <footer className="relative py-24 md:py-32 px-6 md:px-12 lg:px-16 border-t border-text overflow-hidden">
+      {/* Decorative background element */}
+      <motion.div 
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-accent/[0.03] blur-3xl pointer-events-none"
+        initial={{ opacity: 0, scale: 0.5 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.5 }}
+      />
+      
+      <div className="max-w-5xl mx-auto relative">
+        <motion.div 
+          className="flex items-baseline gap-4 mb-6"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <motion.span 
+            className={`${caseLabel} text-accent`}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            Colophon
+          </motion.span>
+          <motion.span 
+            className={caseLabel}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            — fin.
+          </motion.span>
+        </motion.div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -56,21 +87,25 @@ export default function Footer() {
             business. The systems, the numbers, and the ticker are drawn from
             that work. Correspondence, counsel, and the occasional good
             question find me at{" "}
-            <a
+            <motion.a
               href="https://www.linkedin.com/in/briankennett/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors"
+              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors inline-block"
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 400 }}
             >
               LinkedIn
-            </a>{" "}
+            </motion.a>{" "}
             or{" "}
-            <a
+            <motion.a
               href="mailto:btkennett@gmail.com"
-              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors"
+              className="text-text underline decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:text-accent transition-colors inline-block"
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 400 }}
             >
               btkennett@gmail.com
-            </a>
+            </motion.a>
             .
           </p>
         </motion.div>
