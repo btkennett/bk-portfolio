@@ -50,21 +50,34 @@ export default function SystemConstellation() {
         </motion.p>
 
         {/* Editorial ecosystem grid — practice areas */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 border-t border-text pt-12">
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 border-t border-text pt-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           {systems.map((s, i) => (
             <motion.article
               key={s.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="relative group cursor-default"
             >
-              <p className={`${caseLabel} text-accent mb-2 italic`}>
+              {/* Decorative corner */}
+              <motion.div 
+                className="absolute -left-4 -top-4 w-6 h-6 border-l-2 border-t-2 border-accent/30 opacity-0 group-hover:opacity-100 transition-opacity"
+                initial={{ scale: 0 }}
+                whileHover={{ scale: 1 }}
+              />
+              
+              <p className={`${caseLabel} text-accent mb-2 italic group-hover:tracking-[0.35em] transition-all`}>
                 {s.label}
               </p>
               <h3
-                className={`${serif} text-text leading-tight mb-4`}
+                className={`${serif} text-text leading-tight mb-4 group-hover:text-accent transition-colors`}
                 style={{
                   fontSize: "clamp(1.45rem, 2.2vw, 2.1rem)",
                   fontWeight: 520,
@@ -73,7 +86,7 @@ export default function SystemConstellation() {
                 {s.name}
               </h3>
               <p
-                className={`${body} text-text-secondary mb-5`}
+                className={`${body} text-text-secondary mb-5 group-hover:text-text transition-colors`}
                 style={{ fontSize: "1rem", lineHeight: 1.55 }}
               >
                 {s.description}
@@ -82,28 +95,42 @@ export default function SystemConstellation() {
                 className={`${body} text-text-secondary space-y-1 mb-5`}
                 style={{ fontSize: "0.92rem", lineHeight: 1.5 }}
               >
-                {s.features.map((f) => (
-                  <li key={f} className="flex items-baseline gap-2">
-                    <span className="text-accent/70 font-[family-name:var(--font-mono)] text-[10px] shrink-0">
+                {s.features.map((f, fi) => (
+                  <motion.li 
+                    key={f} 
+                    className="flex items-baseline gap-2"
+                    initial={{ opacity: 0, x: -5 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 + fi * 0.05 }}
+                  >
+                    <motion.span 
+                      className="text-accent/70 font-[family-name:var(--font-mono)] text-[10px] shrink-0"
+                      whileHover={{ scale: 1.5 }}
+                    >
                       ·
-                    </span>
-                    <span>{f}</span>
-                  </li>
+                    </motion.span>
+                    <span className="hover:text-text transition-colors">{f}</span>
+                  </motion.li>
                 ))}
               </ul>
               <div className="flex flex-wrap gap-x-3 gap-y-1 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] uppercase text-text-muted">
                 {s.tech.map((t, j) => (
-                  <span key={t}>
+                  <motion.span 
+                    key={t}
+                    whileHover={{ color: "var(--color-accent)" }}
+                    transition={{ duration: 0.2 }}
+                  >
                     {t}
                     {j < s.tech.length - 1 && (
                       <span className="ml-3 text-text-muted/50">·</span>
                     )}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

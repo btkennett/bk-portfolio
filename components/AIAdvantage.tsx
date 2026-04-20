@@ -69,19 +69,32 @@ export default function AIAdvantage() {
           who have it.
         </motion.p>
 
-        <div className="border-t border-text">
+        <motion.div 
+          className="border-t border-text"
+          initial={{ scaleX: 0, originX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           {principles.map((p, i) => (
             <motion.article
               key={p.label}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="grid grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-b border-border"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="grid grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-b border-border group cursor-default hover:bg-bg-elevated/30 transition-colors -mx-4 px-4"
             >
-              <div className="col-span-12 md:col-span-4">
+              <div className="col-span-12 md:col-span-4 relative">
+                {/* Animated accent line on hover */}
+                <motion.div 
+                  className="absolute -left-4 top-0 bottom-0 w-0.5 bg-accent origin-top"
+                  initial={{ scaleY: 0 }}
+                  whileHover={{ scaleY: 1 }}
+                  transition={{ duration: 0.3 }}
+                />
                 <p
-                  className={`${serif} text-accent leading-tight`}
+                  className={`${serif} text-accent leading-tight group-hover:translate-x-2 transition-transform`}
                   style={{
                     fontSize: "clamp(1.35rem, 2vw, 1.9rem)",
                     fontWeight: 520,
@@ -93,7 +106,7 @@ export default function AIAdvantage() {
               </div>
               <div className="col-span-12 md:col-span-8">
                 <p
-                  className={`${body} text-text-secondary`}
+                  className={`${body} text-text-secondary group-hover:text-text transition-colors`}
                   style={{ fontSize: "1.1rem", lineHeight: 1.55 }}
                 >
                   {p.detail}
@@ -101,7 +114,7 @@ export default function AIAdvantage() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

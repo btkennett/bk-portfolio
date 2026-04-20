@@ -61,31 +61,39 @@ export default function FeatureSpotlights() {
           A short catalog of what has shipped and what it does.
         </motion.p>
 
-        <div className="border-t border-text">
+        <motion.div 
+          className="border-t border-text"
+          initial={{ scaleX: 0, originX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           {spotlights.map((spotlight, i) => (
             <motion.article
               key={spotlight.title}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="grid grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-b border-border"
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="grid grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-b border-border group cursor-default hover:bg-bg-elevated/50 transition-colors -mx-4 px-4"
             >
               <div className="col-span-12 md:col-span-1">
-                <span
-                  className={`${serif} text-accent`}
+                <motion.span
+                  className={`${serif} text-accent inline-block`}
                   style={{
                     fontSize: "1.75rem",
                     fontWeight: 420,
                     fontStyle: "italic",
                   }}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 400 }}
                 >
                   {toRoman(i)}.
-                </span>
+                </motion.span>
               </div>
               <div className="col-span-12 md:col-span-4">
                 <h3
-                  className={`${serif} text-text leading-tight`}
+                  className={`${serif} text-text leading-tight group-hover:text-accent transition-colors`}
                   style={{
                     fontSize: "clamp(1.35rem, 2vw, 1.9rem)",
                     fontWeight: 520,
@@ -96,7 +104,7 @@ export default function FeatureSpotlights() {
               </div>
               <div className="col-span-12 md:col-span-7">
                 <p
-                  className={`${body} text-text-secondary`}
+                  className={`${body} text-text-secondary group-hover:text-text transition-colors`}
                   style={{ fontSize: "1.05rem", lineHeight: 1.55 }}
                 >
                   {spotlight.description}
@@ -104,7 +112,7 @@ export default function FeatureSpotlights() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

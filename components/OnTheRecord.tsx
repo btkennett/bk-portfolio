@@ -74,24 +74,42 @@ export default function OnTheRecord() {
           Quotable notes from the margins of the work.
         </motion.p>
 
-        <div className="border-t border-text">
+        <motion.div 
+          className="border-t border-text"
+          initial={{ scaleX: 0, originX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           {entries.map((entry, i) => (
             <motion.blockquote
               key={entry.subject}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="grid grid-cols-12 gap-6 md:gap-10 py-10 md:py-12 border-b border-border"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="grid grid-cols-12 gap-6 md:gap-10 py-10 md:py-12 border-b border-border group cursor-default hover:bg-bg/30 transition-colors -mx-4 px-4 relative"
             >
+              {/* Decorative quote mark */}
+              <motion.span
+                className="absolute left-0 top-8 text-accent/10 font-[family-name:var(--font-display)] text-6xl hidden md:block"
+                style={{ fontWeight: 400 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 + 0.2 }}
+              >
+                &ldquo;
+              </motion.span>
+              
               <div className="col-span-12 md:col-span-3">
-                <p className={`${caseLabel} text-accent italic`}>
+                <p className={`${caseLabel} text-accent italic group-hover:translate-x-1 transition-transform`}>
                   {entry.subject}
                 </p>
               </div>
               <div className="col-span-12 md:col-span-9">
                 <p
-                  className={`${serif} text-text leading-[1.15] tracking-[-0.01em]`}
+                  className={`${serif} text-text leading-[1.15] tracking-[-0.01em] group-hover:text-accent transition-colors`}
                   style={{
                     fontSize: "clamp(1.4rem, 2.4vw, 2rem)",
                     fontWeight: 440,
@@ -102,7 +120,7 @@ export default function OnTheRecord() {
               </div>
             </motion.blockquote>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

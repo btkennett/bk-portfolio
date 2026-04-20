@@ -29,21 +29,42 @@ const paragraphs = [
 
 export default function Story() {
   return (
-    <SectionWrapper id="story" className="py-24 md:py-32">
+    <SectionWrapper id="story" className="py-24 md:py-32 relative">
+      {/* Decorative side accent */}
+      <motion.div 
+        className="absolute left-0 top-32 w-1 h-32 bg-accent/20 hidden lg:block"
+        initial={{ scaleY: 0, originY: 0 }}
+        whileInView={{ scaleY: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 0.3 }}
+      />
+      
       <div className="max-w-3xl mx-auto px-6 md:px-12 lg:px-16">
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="flex items-baseline gap-4 mb-12"
         >
-          <span className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-accent">
+          <motion.span 
+            className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-accent"
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             Leader
-          </span>
-          <span className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-text-secondary">
+          </motion.span>
+          <motion.span 
+            className="font-[family-name:var(--font-mono)] text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-text-secondary"
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
             The mission
-          </span>
+          </motion.span>
         </motion.div>
 
         <div className="space-y-8 font-[family-name:var(--font-body)]">
@@ -53,15 +74,15 @@ export default function Story() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.7, delay: i * 0.1 }}
-              className={`text-lg md:text-xl leading-relaxed ${
+              transition={{ duration: 0.7, delay: i * 0.12 }}
+              className={`text-lg md:text-xl leading-relaxed relative ${
                 p.highlight
-                  ? "text-text border-l-2 border-accent pl-6"
-                  : "text-text-secondary"
+                  ? "text-text border-l-2 border-accent pl-6 hover:border-l-4 transition-all"
+                  : "text-text-secondary hover:text-text transition-colors"
               }`}
             >
               {p.dropCap && (
-                <span
+                <motion.span
                   className="font-[family-name:var(--font-display)] text-text float-left mr-2 mt-[0.08em]"
                   style={{
                     fontSize: "4.25em",
@@ -70,9 +91,13 @@ export default function Story() {
                     letterSpacing: "-0.02em",
                   }}
                   aria-hidden
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
                 >
                   {p.dropCap}
-                </span>
+                </motion.span>
               )}
               {p.text}
             </motion.p>

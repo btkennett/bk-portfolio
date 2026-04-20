@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${newsreader.variable} ${instrumentSans.variable} antialiased`}
     >
-      <body className="min-h-screen bg-bg text-text">
+      <body className="min-h-screen bg-bg text-text paper-texture">
         <ScrollRestore />
         {children}
       </body>

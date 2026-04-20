@@ -72,44 +72,78 @@ export default function CostRevolution() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="md:w-64 md:pl-10 md:border-l md:border-border"
+            className="md:w-64 md:pl-10 md:border-l md:border-border relative"
           >
-            <div className="mb-6">
+            {/* Decorative corner accent */}
+            <motion.div 
+              className="absolute -left-px -top-4 w-4 h-4 border-l-2 border-t-2 border-accent hidden md:block"
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.3 }}
+            />
+            
+            <motion.div 
+              className="mb-6"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+            >
               <p className={`${caseLabel} mb-2`}>What they charged</p>
-              <p
+              <motion.p
                 className={`${serif} text-text-muted line-through decoration-accent/60`}
                 style={{
                   fontSize: "2rem",
                   fontWeight: 420,
                   lineHeight: 1,
                 }}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
               >
                 $22,300
-              </p>
+              </motion.p>
               <p className={`${caseLabel} mt-1 lowercase`}>per month</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+            >
               <p className={`${caseLabel} mb-2 text-accent`}>What it costs now</p>
-              <p
+              <motion.p
                 className={`${serif} text-text`}
                 style={{
                   fontSize: "2.75rem",
                   fontWeight: 420,
                   lineHeight: 1,
                 }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
               >
                 $500
-              </p>
+              </motion.p>
               <p className={`${caseLabel} mt-1 lowercase`}>per month</p>
-            </div>
-            <div className="mt-6 pt-5 border-t border-border">
+            </motion.div>
+            <motion.div 
+              className="mt-6 pt-5 border-t border-border pull-quote-marker"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.8 }}
+            >
               <p
                 className={`${serif} text-accent italic leading-snug`}
                 style={{ fontSize: "1rem", fontWeight: 420 }}
               >
                 The cost is the footnote. The capability is the case.
               </p>
-            </div>
+            </motion.div>
           </motion.aside>
         </div>
       </div>
